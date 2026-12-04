@@ -31,6 +31,12 @@ run_static_checks() {
     "${actionlint_bin}" -color .github/workflows/*.yml
 
     test_dir="$(mktemp -d /tmp/ai-passport-host-tests.XXXXXX)"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain tests/test_world.c main/world.c -o "${test_dir}/test_world"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain tests/test_sound.c main/cues.c -o "${test_dir}/test_sound"
+    "${test_dir}/test_sound" main/sound.bin > /dev/null
+    "${test_dir}/test_world"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain tests/test_volume.c -o "${test_dir}/test_volume"
+    "${test_dir}/test_volume"
     "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
         tests/test_ui_pixel_math.c main/ui_pixel_math.c \
         -o "${test_dir}/test_ui_pixel_math"

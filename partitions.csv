@@ -1,4 +1,12 @@
-# Name,   Type, SubType, Offset,   Size,     Flags
-nvs,      data, nvs,     0x9000,   0x6000,
-phy_init, data, phy,     0xf000,   0x1000,
-factory,  app,  factory, 0x10000,  0x7f0000,
+# ESP-IDF Partition Table
+# Name, Type, SubType, Offset, Size, Flags
+nvs,data,nvs,0x9000,24K,
+phy_init,data,phy,0xf000,4K,
+factory,app,factory,0x10000,3M,
+imgstore,data,spiffs,0x310000,128K,
+imgframe,data,spiffs,0x330000,152K,
+cardid,data,nvs,0x356000,16K,
+imguser,data,spiffs,0x35a000,128K,
+audio,data,spiffs,0x37a000,512K,
+imgava,data,spiffs,0x3fa000,1M,
+music,data,0x40,0x500000,3M,
