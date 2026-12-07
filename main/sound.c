@@ -42,7 +42,7 @@ static void player(void *unused) {
         return;
     }
     bsp_audio_set_volume(72);
-    ESP_LOGI("CORA","Selected 05 audio ready, 24000 Hz");
+    ESP_LOGI("CORA","Winter 07 B+B audio ready, 24000 Hz");
     Voice bg={0},fx={0};
     int gain=0,tail=0,fade=0,master=0;
     Command c;
